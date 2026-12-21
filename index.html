@@ -5,45 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Configurador de Uniformes — Greta de Cuba</title>
   <style>
-    :root { --bg: #0f1115; --card: #171a21; --text: #f3f4f6; --muted: #9ca3af; --accent: #f59e0b; }
+    :root { --bg: #0f1115; --card: #171a21; --text: #f3f4f6; --muted: #9ca3af; --border: #262b36; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .wrap { max-width: 1020px; margin: 0 auto; display: grid; gap: 16px; grid-template-columns: 1.1fr 1fr; }
-    @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } }
-    .card { background: var(--card); border-radius: 14px; padding: 16px; border: 1px solid #262b36; }
+    .wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 16px; grid-template-columns: 1.12fr 1fr; }
+    @media (max-width: 840px) { .wrap { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border-radius: 14px; padding: 16px; border: 1px solid var(--border); }
     h1 { font-size: 1.2rem; margin: 0 0 6px; }
-    .sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 14px; }
-    canvas { width: 100%; height: auto; border-radius: 10px; background: #fff; display: block; }
+    .sub { color: var(--muted); font-size: 0.88rem; margin: 0 0 12px; }
+    canvas { width: 100%; height: auto; border-radius: 12px; background: #eef2f7; display: block; }
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
     select, input[type="text"], input[type="number"] {
       width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #323846;
       background: #0f1115; color: var(--text);
     }
+    .swatches { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; align-items: center; }
+    .swatch {
+      width: 26px; height: 26px; border-radius: 999px; border: 2px solid transparent;
+      cursor: pointer; padding: 0;
+    }
+    .swatch.active { border-color: #f59e0b; transform: scale(1.08); }
     .sizes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 8px; }
-    .sizes input { text-align: center; padding: 6px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .size-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .size-tag { font-size: 0.75rem; font-weight: 700; color: #e5e7eb; }
+    .sizes input { text-align: center; padding: 6px 4px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     button, a.btn {
       cursor: pointer; border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 600;
       text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
     }
     .primary { background: #22c55e; color: #06210f; flex: 1; }
     .secondary { background: #272c38; color: var(--text); }
-    .note { font-size: 0.8rem; color: var(--muted); margin-top: 10px; line-height: 1.4; }
+    .note { font-size: 0.78rem; color: var(--muted); margin-top: 10px; line-height: 1.4; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="card">
       <h1>Greta de Cuba — Vista previa</h1>
-      <p class="sub">Folio: <strong id="folio"></strong> · Bordado B2B (50% anticipo / 50% contra entrega)</p>
+      <p class="sub">Folio: <strong id="folio"></strong> · 50% anticipo / 50% contra entrega</p>
       <canvas id="scene" width="720" height="720"></canvas>
       <div class="actions">
         <button class="secondary" type="button" id="btnPng">Descargar PNG</button>
         <a class="btn primary" id="btnWa" target="_blank" rel="noopener">Enviar pedido a WhatsApp</a>
       </div>
       <p class="note">
-        Nota: WhatsApp no adjunta archivos desde el enlace. Descarga el PNG y envíalo junto con tu logo original (PNG/SVG) en el chat.
+        El bordado requiere trazos definidos: evita degradados o letras muy pequeñas. Adjunta el PNG y tu logo original en WhatsApp.
       </p>
     </div>
 
@@ -52,7 +60,7 @@
         <div>
           <label for="garment">Prenda</label>
           <select id="garment">
-            <option value="Polo">Polo</option>
+            <option value="Pullover">Pullover</option>
             <option value="Camisa">Camisa</option>
             <option value="Gorra">Gorra</option>
             <option value="Delantal">Delantal</option>
@@ -60,36 +68,32 @@
           </select>
         </div>
         <div>
-          <label for="color">Color de prenda</label>
-          <select id="color">
-            <option value="#111827">Negro</option>
-            <option value="#f8fafc">Blanco</option>
-            <option value="#1e3a8a">Azul marino</option>
-            <option value="#14532d">Verde oscuro</option>
-            <option value="#7f1d1d">Vino / Rojo</option>
+          <label for="zone">Zona de bordado (logo)</label>
+          <select id="zone">
+            <option value="pecho_izq">Pecho izquierdo</option>
+            <option value="espalda_alta">Espalda alta</option>
+            <option value="manga">Manga / lateral</option>
+            <option value="frente">Frente principal</option>
           </select>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label>Color de prenda</label>
+        <div class="swatches" id="swatches">
+          <input type="color" id="colorPicker" value="#111827" title="Color personalizado" />
         </div>
       </div>
 
       <div class="grid2" style="margin-top:10px;">
         <div>
-          <label for="zone">Zona de bordado (logo)</label>
-          <select id="zone">
-            <option value="pecho_izq">Pecho izquierdo</option>
-            <option value="espalda_alta">Espalda alta</option>
-            <option value="manga">Manga</option>
-            <option value="frente">Frente (gorra/delantal)</option>
-          </select>
-        </div>
-        <div>
           <label for="logoScale">Tamaño logo (%)</label>
           <input id="logoScale" type="range" min="40" max="180" value="100" />
         </div>
-      </div>
-
-      <div style="margin-top:10px;">
-        <label for="logoFile">Subir logo (PNG/JPG)</label>
-        <input id="logoFile" type="file" accept="image/*" />
+        <div>
+          <label for="logoFile">Subir logo (PNG/JPG)</label>
+          <input id="logoFile" type="file" accept="image/*" />
+        </div>
       </div>
 
       <div class="grid2" style="margin-top:10px;">
@@ -113,24 +117,55 @@
   <script>
     const WA_PHONE = "53556271359";
     const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
-    const ZONES = {
-      pecho_izq:  { x: 425, y: 270, w: 95 },
-      espalda_alta:{ x: 360, y: 230, w: 180 },
-      manga:      { x: 560, y: 310, w: 70 },
-      frente:     { x: 360, y: 340, w: 170 }
+    const COLORS = [
+      ["Negro", "#111827"], ["Blanco", "#f8fafc"], ["Marino", "#1e3a8a"],
+      ["Verde", "#14532d"], ["Vino", "#7f1d1d"], ["Gris", "#6b7280"],
+      ["Arena", "#d6c7b2"], ["Celeste", "#38bdf8"], ["Mostaza", "#d97706"],
+      ["Coral", "#e11d48"]
+    ];
+
+    const ZONES_BY_GARMENT = {
+      Pullover: { pecho_izq: {x: 420, y: 270, w: 86}, espalda_alta: {x: 360, y: 225, w: 185}, manga: {x: 575, y: 295, w: 68}, frente: {x: 360, y: 345, w: 170}, textY: 515 },
+      Camisa:   { pecho_izq: {x: 422, y: 280, w: 82}, espalda_alta: {x: 360, y: 220, w: 190}, manga: {x: 575, y: 300, w: 65}, frente: {x: 360, y: 375, w: 155}, textY: 545 },
+      Gorra:    { pecho_izq: {x: 360, y: 330, w: 120}, espalda_alta: {x: 360, y: 330, w: 120}, manga: {x: 485, y: 335, w: 70}, frente: {x: 360, y: 325, w: 145}, textY: 455 },
+      Delantal: { pecho_izq: {x: 360, y: 255, w: 115}, espalda_alta: {x: 360, y: 255, w: 115}, manga: {x: 360, y: 470, w: 135}, frente: {x: 360, y: 350, w: 150}, textY: 565 },
+      Toalla:   { pecho_izq: {x: 360, y: 250, w: 150}, espalda_alta: {x: 360, y: 250, w: 150}, manga: {x: 360, y: 515, w: 165}, frente: {x: 360, y: 365, w: 175}, textY: 585 }
     };
 
     const folio = "GDC-" + Date.now().toString().slice(-6);
     document.getElementById("folio").textContent = folio;
 
+    const colorPicker = document.getElementById("colorPicker");
+    const swatchesEl = document.getElementById("swatches");
+    COLORS.forEach(([name, hex], i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "swatch" + (i === 0 ? " active" : "");
+      b.style.background = hex;
+      b.title = name;
+      b.addEventListener("click", () => {
+        colorPicker.value = hex;
+        document.querySelectorAll(".swatch").forEach(el => el.classList.remove("active"));
+        b.classList.add("active");
+        render();
+      });
+      swatchesEl.insertBefore(b, colorPicker);
+    });
+
     const sizesBox = document.getElementById("sizesBox");
     const sizeInputs = {};
     SIZES.forEach(s => {
+      const cell = document.createElement("div");
+      cell.className = "size-cell";
+      const tag = document.createElement("span");
+      tag.className = "size-tag";
+      tag.textContent = s;
       const inp = document.createElement("input");
       inp.type = "number"; inp.min = "0"; inp.value = s === "M" ? "5" : "0";
-      inp.dataset.size = s;
+      inp.setAttribute("aria-label", `Cantidad talla ${s}`);
       inp.addEventListener("input", render);
-      sizesBox.appendChild(inp);
+      cell.append(tag, inp);
+      sizesBox.appendChild(cell);
       sizeInputs[s] = inp;
     });
 
@@ -150,49 +185,119 @@
     const canvas = document.getElementById("scene");
     const ctx = canvas.getContext("2d");
 
+    function isLight(hex) {
+      const c = hex.replace("#", "");
+      const r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16);
+      return (0.299 * r + 0.587 * g + 0.114 * b) > 165;
+    }
+
+    function shade(hex, amt) {
+      const c = hex.replace("#", "");
+      const clamp = n => Math.max(0, Math.min(255, n));
+      const r = clamp(parseInt(c.slice(0, 2), 16) + amt);
+      const g = clamp(parseInt(c.slice(2, 4), 16) + amt);
+      const b = clamp(parseInt(c.slice(4, 6), 16) + amt);
+      return `rgb(${r},${g},${b})`;
+    }
+
     function drawGarment(type, color) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#eef2f7";
+      ctx.fillStyle = "#e9eef5";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+      const stroke = "#1f2937";
+      const edge = shade(color, isLight(color) ? -28 : 28);
       ctx.fillStyle = color;
-      ctx.strokeStyle = "#1f2937";
+      ctx.strokeStyle = stroke;
       ctx.lineWidth = 3;
 
-      ctx.beginPath();
       if (type === "Gorra") {
-        ctx.arc(360, 350, 145, Math.PI, 0);
-        ctx.lineTo(570, 415);
-        ctx.quadraticCurveTo(360, 445, 165, 405);
+        // Copa redondeada con paneles
+        ctx.beginPath();
+        ctx.moveTo(190, 390);
+        ctx.quadraticCurveTo(210, 200, 360, 195);
+        ctx.quadraticCurveTo(510, 200, 530, 390);
         ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        ctx.strokeStyle = edge; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(360, 196); ctx.quadraticCurveTo(330, 295, 315, 390); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(360, 196); ctx.quadraticCurveTo(390, 295, 405, 390); ctx.stroke();
+
+        // Visera curva
+        ctx.fillStyle = shade(color, isLight(color) ? -14 : -18);
+        ctx.strokeStyle = stroke; ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(155, 392);
+        ctx.quadraticCurveTo(360, 468, 575, 402);
+        ctx.quadraticCurveTo(360, 424, 155, 392);
+        ctx.fill(); ctx.stroke();
+      } else if (type === "Delantal") {
+        // Tiras de cuello y cintura
+        ctx.strokeStyle = edge; ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.moveTo(295, 175); ctx.quadraticCurveTo(360, 95, 425, 175); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(225, 345); ctx.lineTo(115, 385); ctx.moveTo(495, 345); ctx.lineTo(605, 385); ctx.stroke();
+
+        // Peto + falda
+        ctx.fillStyle = color; ctx.strokeStyle = stroke; ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(285, 175); ctx.lineTo(435, 175); ctx.lineTo(445, 330);
+        ctx.lineTo(545, 365); ctx.lineTo(565, 635); ctx.lineTo(155, 635);
+        ctx.lineTo(175, 365); ctx.lineTo(275, 330); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        // Bolsillo frontal
+        ctx.strokeStyle = edge; ctx.lineWidth = 2;
+        ctx.strokeRect(245, 455, 230, 115);
+      } else if (type === "Toalla") {
+        ctx.beginPath();
+        ctx.roundRect(145, 130, 430, 495, 24);
+        ctx.fill(); ctx.stroke();
+
+        // Cenefa decorativa superior e inferior
+        ctx.fillStyle = edge;
+        ctx.fillRect(147, 175, 426, 26);
+        ctx.fillRect(147, 555, 426, 26);
+      } else if (type === "Camisa") {
+        ctx.beginPath();
+        ctx.moveTo(295, 130); ctx.lineTo(425, 130); ctx.lineTo(625, 245); ctx.lineTo(565, 350);
+        ctx.lineTo(500, 305); ctx.lineTo(500, 635); ctx.lineTo(220, 635); ctx.lineTo(220, 305);
+        ctx.lineTo(155, 350); ctx.lineTo(95, 245); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        // Tapeta de botones y cuello camisero
+        ctx.strokeStyle = edge; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(360, 185); ctx.lineTo(360, 632); ctx.stroke();
+        ctx.fillStyle = shade(color, isLight(color) ? -12 : 14);
+        ctx.beginPath();
+        ctx.moveTo(295, 130); ctx.lineTo(360, 195); ctx.lineTo(310, 235); ctx.closePath();
+        ctx.moveTo(425, 130); ctx.lineTo(360, 195); ctx.lineTo(410, 235); ctx.closePath();
+        ctx.fill(); ctx.stroke();
       } else {
-        // Silueta base para Polo / Camisa / Delantal / Toalla
-        ctx.moveTo(230, 140);
-        ctx.lineTo(490, 140);
-        ctx.lineTo(615, 255);
-        ctx.lineTo(545, 345);
-        ctx.lineTo(495, 300);
-        ctx.lineTo(495, 620);
-        ctx.lineTo(225, 620);
-        ctx.lineTo(225, 300);
-        ctx.lineTo(175, 345);
-        ctx.lineTo(105, 255);
-        ctx.closePath();
+        // Pullover (cuello redondo acanalado y mangas más limpias)
+        ctx.beginPath();
+        ctx.moveTo(280, 132); ctx.quadraticCurveTo(360, 198, 440, 132);
+        ctx.lineTo(622, 242); ctx.lineTo(562, 342); ctx.lineTo(496, 298);
+        ctx.lineTo(496, 630); ctx.lineTo(224, 630); ctx.lineTo(224, 298);
+        ctx.lineTo(158, 342); ctx.lineTo(98, 242); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        ctx.strokeStyle = edge; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.quadraticCurveTo(360, 194, 440, 132); ctx.stroke();
       }
-      ctx.fill();
-      ctx.stroke();
     }
 
     function render() {
       const garment = document.getElementById("garment").value;
-      const color = document.getElementById("color").value;
+      const color = colorPicker.value;
       const zoneKey = document.getElementById("zone").value;
       const scale = Number(document.getElementById("logoScale").value) / 100;
       const labelText = document.getElementById("labelText").value.trim();
       const clientName = document.getElementById("clientName").value.trim();
 
       drawGarment(garment, color);
-      const z = ZONES[zoneKey];
+      const zones = ZONES_BY_GARMENT[garment];
+      const z = zones[zoneKey] || zones.frente;
 
       if (logoImg) {
         const w = z.w * scale;
@@ -201,10 +306,10 @@
       }
 
       if (labelText) {
-        ctx.fillStyle = color === "#f8fafc" ? "#111827" : "#f9fafb";
+        ctx.fillStyle = isLight(color) ? "#111827" : "#f9fafb";
         ctx.font = "bold 24px system-ui, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(labelText, 360, 520);
+        ctx.fillText(labelText, 360, zones.textY);
       }
 
       const breakdown = SIZES
@@ -224,8 +329,7 @@
         `Condiciones: 50% anticipo / 50% contra entrega.`
       ].filter(Boolean).join("\n");
 
-      document.getElementById("btnWa").href =
-        `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
+      document.getElementById("btnWa").href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
     }
 
     document.getElementById("btnPng").addEventListener("click", () => {
@@ -235,9 +339,13 @@
       a.click();
     });
 
-    ["garment", "color", "zone", "logoScale", "labelText", "clientName"].forEach(id => {
+    ["garment", "zone", "logoScale", "labelText", "clientName"].forEach(id => {
       document.getElementById(id).addEventListener("input", render);
       document.getElementById(id).addEventListener("change", render);
+    });
+    colorPicker.addEventListener("input", () => {
+      document.querySelectorAll(".swatch").forEach(el => el.classList.remove("active"));
+      render();
     });
 
     render();
